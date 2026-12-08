@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.7
+scikit-learn>=1.3   # only used for the comparison and tests, not the core algorithm
+pytest>=7.0
+ipykernel>=6.0      # only needed to run the notebook
