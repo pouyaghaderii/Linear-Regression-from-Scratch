@@ -27,16 +27,14 @@ $$
 
 ## Step 1 — Taking the Derivative with Respect to a Single Weight `w_j`
 
-Our cost function is calculated using all `m` training examples. Therefore, when taking the derivative with respect to a weight `w_j`, we must consider the contribution of every training example.
+Our cost function considers all `m` training examples. Therefore, when calculating the derivative with respect to a specific weight `w_j`, we must account for the contribution of every training example.
 
-We can first calculate the derivative of the cost contributed by a single example using the chain rule:
+Using the chain rule, we can express the complete derivative as:
 
 $$
-\frac{\partial}{\partial w_j}
-\left[
-\frac{1}{2m}(\hat{y}_i-y_i)^2
-\right]
+\frac{\partial J}{\partial w_j}
 =
+\sum_{i=1}^{m}
 \frac{\partial}{\partial \hat{y}_i}
 \left[
 \frac{1}{2m}(\hat{y}_i-y_i)^2
@@ -45,19 +43,7 @@ $$
 \frac{\partial \hat{y}_i}{\partial w_j}
 $$
 
-Since the total cost is the sum of the contributions from all training examples, we must sum these derivatives over all `m` examples:
-
-$$
-\frac{\partial J}{\partial w_j}
-=
-\sum_{i=1}^{m}
-\frac{\partial}{\partial w_j}
-\left[
-\frac{1}{2m}(\hat{y}_i-y_i)^2
-\right]
-$$
-
-We will calculate each part separately in the next step.
+To make this derivation easier to follow, we will calculate each part separately in the next step.
 
 ## Step 2 — Calculating Each Part Separately
 
