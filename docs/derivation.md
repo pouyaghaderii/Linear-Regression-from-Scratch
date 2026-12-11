@@ -27,11 +27,37 @@ $$
 
 ## Step 1 — Taking the Derivative with Respect to a Single Weight `w_j`
 
-Our cost function `J` depends on the predictions `ŷ`, and each prediction depends on the weights. Therefore, to calculate the derivative with respect to a specific weight `w_j`, we use the chain rule:
+Our cost function is calculated using all `m` training examples. Therefore, when taking the derivative with respect to a weight `w_j`, we must consider the contribution of every training example.
+
+We can first calculate the derivative of the cost contributed by a single example using the chain rule:
 
 $$
-\frac{\partial J}{\partial w_j} = \frac{\partial J}{\partial \hat{y}_i} \cdot \frac{\partial \hat{y}_i}{\partial w_j}
+\frac{\partial}{\partial w_j}
+\left[
+\frac{1}{2m}(\hat{y}_i-y_i)^2
+\right]
+=
+\frac{\partial}{\partial \hat{y}_i}
+\left[
+\frac{1}{2m}(\hat{y}_i-y_i)^2
+\right]
+\cdot
+\frac{\partial \hat{y}_i}{\partial w_j}
 $$
+
+Since the total cost is the sum of the contributions from all training examples, we must sum these derivatives over all `m` examples:
+
+$$
+\frac{\partial J}{\partial w_j}
+=
+\sum_{i=1}^{m}
+\frac{\partial}{\partial w_j}
+\left[
+\frac{1}{2m}(\hat{y}_i-y_i)^2
+\right]
+$$
+
+We will calculate each part separately in the next step.
 
 ## Step 2 — Calculating Each Part Separately
 
