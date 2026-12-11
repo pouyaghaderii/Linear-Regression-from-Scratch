@@ -26,9 +26,18 @@ moving on to applied and research-level work.
 
 ## Problem setup
 
-Given `m` training examples with `n` features, `X ∈ R^(m×n)`, and targets
-`y ∈ R^m`, learn weights `w ∈ R^n` and a bias `b` such that
-`ŷ = Xw + b` minimizes the Mean Squared Error:
+Given `m` training examples with `n` features, `X ∈ R^(m×n)`, and targets `y ∈ R^m`, learn weights `w ∈ R^n` and a bias `b` such that `ŷ = Xw + b` minimizes the cost function defined as half of the Mean Squared Error (MSE):
+
+$$
+MSE = \frac{1}{m}\sum_{i=1}^{m}(\hat{y}_i-y_i)^2
+$$
+
+To simplify the gradient calculations, we include a factor of `1/2` in the cost function:
+
+$$
+J(w,b) = \frac{1}{2m}\sum_{i=1}^{m}(\hat{y}_i-y_i)^2
+= \frac{1}{2}MSE
+$$
 
 $$J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} (\hat{y}_i - y_i)^2$$
 
