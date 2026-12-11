@@ -32,15 +32,13 @@ Our cost function considers all `m` training examples. Therefore, when calculati
 Using the chain rule, we can express the complete derivative as:
 
 $$
+\begin{aligned}
 \frac{\partial J}{\partial w_j}
-=
-\sum_{i=1}^{m}
+&= \sum_{i=1}^{m}
 \frac{\partial}{\partial \hat{y}_i}
-\left[
-\frac{1}{2m}(\hat{y}_i-y_i)^2
-\right]
-\cdot
-\frac{\partial \hat{y}_i}{\partial w_j}
+\left[\frac{1}{2m}(\hat{y}_i-y_i)^2\right]
+\cdot \frac{\partial \hat{y}_i}{\partial w_j}
+\end{aligned}
 $$
 
 To make this derivation easier to follow, we will calculate each part separately in the next step.
@@ -62,7 +60,7 @@ When we differentiate the squared term, the exponent `2` comes down as a coeffic
 Recall that the prediction equation can be written as:
 
 $$
-\hat{y}_i = w_1 x_{i,1} + w_2 x_{i,2} + ... + w_j x_{i,j} + ... + b
+\hat{y}_i = w_1 x_{i,1} + w_2 x_{i,2} + \cdots + w_j x_{i,j} + \cdots + b
 $$
 
 When taking the derivative with respect to `w_j`, all terms that do not contain this weight become zero. As a result, only the term containing `w_j` remains:
